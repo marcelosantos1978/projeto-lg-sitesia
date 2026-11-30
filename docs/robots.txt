@@ -1,0 +1,9 @@
+
+# L&G Tecnologia
+# Configuracao de rastreamento
+
+User-agent: *
+Allow: /
+
+# Sitemap oficial
+Sitemap: https://legtecnologia.com/sitemap.xml
