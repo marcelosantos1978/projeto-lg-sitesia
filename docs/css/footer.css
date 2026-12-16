@@ -278,33 +278,23 @@
 
 }
 
-/* Preferências de estatísticas */
-.leg-privacidade {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 16px 10px;
-    color: #d1e6fa;
-    font-size: 14px;
-    line-height: 1.6;
-}
-.leg-privacidade summary {
-    width: fit-content;
-    cursor: pointer;
-    margin: auto;
-    padding: 12px 0;
-    text-decoration: underline;
-}
-.leg-privacidade p { margin: 10px 0; color: inherit; }
-.leg-privacidade a { color: white; text-decoration: underline; overflow-wrap: anywhere; }
-.leg-privacidade button {
-    padding: 10px 16px;
-    min-height: 44px;
-    border: 0;
-    border-radius: 8px;
-    background: #edf5fc;
-    color: #104577;
+/* Link junto aos direitos autorais */
+.footer-copy .lg-politica {
+    display: inline-block;
+    margin-left: .45em;
+    padding: 4px;
+    color: #b8cadd;
     font: inherit;
-    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #7894ac;
 }
-
-.leg-resumo { margin: 12px 16px 0; text-align: center; font-size: 13px; color: #d1e6fa; }
+.footer-copy .lg-politica:hover, .footer-copy .lg-politica:focus-visible {
+    color: white;
+    text-decoration-color: currentColor;
+}
+.footer-copy .lg-politica:focus-visible { outline: 2px solid #a8d7ff; }
+.request-form .lg-nota { font-size: 13px; margin: 10px 0; }
+.request-form .lg-nota a { color: #125e97; text-decoration: underline; }

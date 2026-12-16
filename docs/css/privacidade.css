@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+:root { --secondary: #102f50; --white: #fff; }
+body { margin: 0; font: 1rem/1.65 "Segoe UI", Arial, sans-serif; color: #304760; }
+h1, h2, h3, p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+a { color: #09599d; text-underline-offset: 4px; overflow-wrap: anywhere; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid #dc8300; outline-offset: 4px; }
+.faixa { width: min(92%, 1100px); margin: auto; }
+header .faixa { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; gap: 12px; }
+header img { display: block; width: min(46vw, 200px); }
+header a { font-weight: 600; font-size: .92rem; }
+.abertura { padding: clamp(32px, 5vw, 64px) 0; background: linear-gradient(115deg,#0c2748,#124773); color: white; }
+.abertura p { max-width: 680px; color: #e1f0ff; font-size: 1.1rem; }
+.abertura p:first-child { font-size: .8rem; letter-spacing: .075em; text-transform: uppercase; color: #afd9ff; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.04em; line-height: 1.1; }
+.conteudo { display: grid; grid-template-columns: 220px minmax(0, 740px); gap: 6vw; padding: 48px 0; }
+nav { position: sticky; top: 30px; align-self: start; display: grid; gap: 12px; border-left: 3px solid #cee6fb; padding-left: 18px; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+aside { padding: 20px 24px; border-radius: 12px; background: #eaf5ff; color: #143c63; }
+section { padding: 30px 0 12px; scroll-margin-top: 10px; }
+section + section { margin-top: 18px; border-top: 1px solid #dce6ef; }
+h2, h3 { color: #102f50; line-height: 1.25; }
+h3 { margin-top: 24px; }
+@media (max-width: 760px) {
+    .conteudo { grid-template-columns: minmax(0,1fr); padding: 28px 0; }
+    nav { position: static; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .92rem; }
+    nav strong { width: 100%; }
+}
+
+#preferencias { scroll-margin-top: 20px; }
+#estado-estatisticas { font-size: .9rem; }
+#alternar-estatisticas {
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    background: #125e97;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+.footer { text-align: center; }
+.footer a { color: white; }

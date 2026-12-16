@@ -1,3 +1,9 @@
+# Atualização de 16/12/2026 — Estatísticas
+
+Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. Para receber eventos do novo cliente, o Worker exige VISITAS_AUTOMATICAS em 1. Conferir a primeira contagem automática e a execução da limpeza diária após a ativação. Consulte [Acessos](ACESSOS.md). A publicação anterior 9d3b5d9 manteve a medição pausada.
+
+## Registro anterior
+
 # Retomada em 16/12/2026
 
 As etapas 3 e 4 foram realizadas. As correções da revisão visual estão no diretório de trabalho e aguardam revisão. Não houve publicação.

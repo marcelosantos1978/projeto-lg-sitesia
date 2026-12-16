@@ -2,7 +2,15 @@
 
 ## Estado da implantação
 
-A interface sem janela está em modo de pausa. O navegador não envia visualizações enquanto coletaAtiva estiver em false. A variável VISITAS_AUTOMATICAS em 0 preserva os envios autorizados de clientes antigos. Para retomar é necessária nova aprovação, atualização dos textos e da chave de cache do script, além das duas configurações.
+Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. Para receber eventos do novo cliente, o Worker exige VISITAS_AUTOMATICAS em 1. Conferir a primeira contagem automática e a execução da limpeza diária após a ativação.
+
+As cinco páginas comerciais enviam uma solicitação por carregamento visível permitido. A página de privacidade permite desativar ou reativar a medição e não registra visitas. O bloqueio no Worker impede o registro, mas o cliente precisa ser pausado para interromper a transmissão. Manter os backups privados fora do Git.
+
+## Proteção de localidades
+
+O filtro é aplicado no SQL do relatório de visitas antes da soma dos dias. Para cada país, estado ou cidade, o mínimo técnico é de cinco visitantes estimados no mesmo dia por fonte. Cada chave diária contribui somente na primeira localização observada. A tabela site_metricas armazena os novos contadores amostra_paises, amostra_estados e amostra_cidades separadamente. Não há associação desses contadores à chave individual. Dados automáticos antigos sem amostra verificável ficam fora da exibição geográfica. O legado usa a contagem de identificadores distintos por dia.
+
+O filtro limita os dados visíveis no painel e na resposta administrativa. Não elimina as contagens menores do D1. Não se aplica ao histórico separado de downloads. O valor cinco é uma escolha técnica e não garante anonimato. Regiões com baixa audiência podem permanecer ocultas mesmo no filtro mensal.
 
 ## Interpretação do painel
 
@@ -11,7 +19,7 @@ A interface sem janela está em modo de pausa. O navegador não envia visualiza�
 - O painel usa o horário de Campo Grande. Para 7 e 30 dias, a média é a soma das estimativas diárias dividida pelos dias do filtro, incluindo dias sem dados. Vistas por visitante/dia divide a soma de vistas pela soma dos visitantes diários. A mesma pessoa pode voltar em dias diferentes. Não há identificação de visitantes únicos entre datas.
 - As tabelas exibem visualizações, não identidades. O grupo de horários começa na v1.9. As linhas v1.8 continuam disponíveis por até 30 dias com a limpeza ativa. No dia da mudança, os dois métodos podem contar o mesmo visitante em separado.
 
-## Privacidade e decisão pendente
+## Privacidade e critérios de decisão
 
 ### Decisões confirmadas pela L&G em 16/12/2026
 
@@ -23,9 +31,9 @@ A interface sem janela está em modo de pausa. O navegador não envia visualiza�
 
 As visualizações por página permitem avaliar a demanda por conteúdo. Para estimar alcance diário é preciso distinguir repetições. A chave diária reduz a vinculação entre dias, mas envolve processamento de IP. Se bastarem visualizações, dispensar a chave. Não cruzar as métricas com o histórico de downloads.
 
-A distribuição regional atende à análise geográfica geral. Cidade e horário podem expor padrões em grupos pequenos. Recomenda-se iniciar por estado, avaliar se cidade e hora são necessárias e suprimir grupos pequenos antes de exibi-los. Essas medidas adicionais ainda não estão implementadas.
+A distribuição regional atende à análise geográfica geral. Cidade e horário podem expor padrões em grupos pequenos. Recomenda-se iniciar por estado, avaliar se cidade e hora são necessárias e suprimir grupos pequenos antes de exibi-los. A supressão por grupo diário foi implementada para a nova versão.
 
-Quem já viu uma solicitação de aceite pode esperar que a medição continue opcional antes do primeiro envio. O rodapé permite oposição futura, mas pode ser visto depois da primeira requisição. Manter o aceite em produção enquanto a L&G avalia transparência, necessidade e base legal. A confirmação dos três pontos não autoriza a implantação.
+Quem já viu uma solicitação de aceite pode esperar que a medição continue opcional antes do primeiro envio. O rodapé permite oposição futura, mas pode ser visto depois da primeira requisição. Reavaliar periodicamente transparência, necessidade e base legal.
 
 A preferência do rodapé não exige um identificador. A versão nova remove o UUID anterior da origem atual, mantém recusas anteriores ainda armazenadas e permite desativar envios futuros no navegador. Limpar os dados do site remove a opção. GPC, DNT e falha na leitura do armazenamento interrompem o envio. A escolha é local a cada navegador e origem. Uma recusa posterior não desfaz contagens agregadas.
 
@@ -47,7 +55,7 @@ A L&G precisa documentar a base legal e a decisão do responsável. Se considera
 1. Preservar o Worker ativo, seu vínculo DB, configurações e o gatilho. A base privada v1.7.2 continua necessária ao gerador. Comparar qualquer mudança remota posterior à v1.8 antes de substituir o pacote.
 2. Rodar `node visitas/gerar.mjs` e `node visitas/testar.mjs` com Node 24 e SQLite em memória. Testar em ambiente separado. Aplicar `visitas/schema.sql` no D1 de teste. O SQL é aditivo, mantém `site_visitas` e cria `site_metricas` e `site_chaves_diarias`. Confirmar o custo de gravações e configurar proteção contra excesso de requisições. Origem não comprova tráfego humano.
 3. Conferir a limpeza no teste, os filtros, o login e a permanência dos downloads. Criar o segredo `VISITAS_SECRET` no Worker com 32 bytes aleatórios codificados em hexadecimal. Não reutilizar o segredo dos downloads nem inserir valores no repositório ou no chat. Definir `VISITAS_AUTOMATICAS` como `0`.
-4. Após autorização de produção, aplicar o esquema antes de publicar o Worker `backup-cloudflare/leg-downloads-api-v1.9.0.mjs`. Confirmar a execução de `scheduled` no agendamento existente e acesso administrativo. Publicar o site na mesma janela de manutenção. Versões antigas em cache podem ter acessos descartados. Só então definir a variável como `1` após a decisão documentada.
+4. Após autorização de produção, aplicar o esquema antes de publicar o Worker `backup-cloudflare/leg-downloads-api-v1.9.1.mjs`. Confirmar a execução de `scheduled` no agendamento existente e acesso administrativo. Após aprovação, habilitar a variável em 1 e publicar o cliente na mesma janela de manutenção, conferindo o domínio. Versões antigas em cache podem ter acessos descartados.
 5. Validar um acesso controlado, recusa, desativação e painel. Em caso de incidente, retornar a variável para `0`. Isso interrompe gravações automáticas. Desabilite também o envio no navegador se estiver ligado. Para restaurar o aceite, reverter juntos o site e o Worker para a versão anterior e conservar a rotina de expurgo também para as tabelas novas.
 
 ## Testes locais realizados

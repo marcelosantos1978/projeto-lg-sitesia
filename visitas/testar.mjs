@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import api from '../backup-cloudflare/leg-downloads-api-v1.9.0.mjs';
+import api from '../backup-cloudflare/leg-downloads-api-v1.9.1.mjs';
 const db = new DatabaseSync(':memory:');
 const sql = readFileSync('visitas/schema.sql','utf8');
 db.exec(sql);
@@ -74,7 +74,7 @@ assert.equal(d.vistas,4);
 assert.equal(d.paginas[0].vistas,3);
 assert.equal(d.dispositivos[0].nome,'Celular');
 assert.equal(d.navegadores[0].nome,'Chrome');
-assert.equal(d.cidades.length,2);
+assert.deepEqual(d.cidades,[]);
 assert.equal(d.horas[0].vistas,4);
 assert.equal(db.prepare("SELECT COUNT(*) n FROM site_chaves_diarias").get().n,2);
 assert.ok(!JSON.stringify(d).includes('192.0.2.'));
@@ -89,6 +89,29 @@ await api.scheduled({},env);
 assert.equal(db.prepare('SELECT SUM(vistas) AS n FROM site_visitas').get().n,8);
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM site_chaves_diarias').get().n,2);
 assert.equal(db.prepare("SELECT SUM(total) AS n FROM site_metricas WHERE nome='vistas'").get().n,4);
+// Repetições, cidades raras e dias diferentes não podem elevar o grupo até o limite.
+for (let i=0;i<6;i++) await registrar('v2|/|0');
+for (let i=3;i<=5;i++) await registrar('v2|/|0',{'CF-Connecting-IP':'192.0.2.'+i});
+for (const dias of [1,7,30]) {
+  const r=await dados(dias);
+  for(const grupo of ['cidades','estados','paises']) assert.deepEqual(r[grupo],[]);
+  assert.ok(!JSON.stringify(r).includes('Campo Grande'));
+}
+await registrar('v2|/|0',{'CF-Connecting-IP':'192.0.2.6'});
+const elegivel=await dados(1);
+assert.equal(elegivel.cidades.length,1);
+assert.equal(elegivel.cidades[0].vistas,13);
+assert.equal((await dados(30)).cidades[0].vistas,13);
+await registrar('v2|/|0',{'CF-Connecting-IP':'192.0.2.7'},{country:'BR',region:'Mato Grosso do Sul',city:'Cidade pequena'});
+const recorte=await dados(7);
+assert.equal(recorte.paises[0].vistas,14);
+assert.equal(recorte.estados[0].vistas,14);
+assert.ok(!JSON.stringify(recorte).includes('Cidade pequena'));
+const antigo=db.prepare("INSERT INTO site_visitas VALUES(date(?,'-2 days'),?,'/','PT','Regiao','Vila','Celular','Chrome','Pesquisa',9)");
+for(let i=1;i<=4;i++) antigo.run(d.fim,String(i));
+assert.ok(!JSON.stringify(await dados(7)).includes('Vila'));
+antigo.run(d.fim,'5');
+assert.equal((await dados(7)).cidades.find(c=>c.nome.startsWith('Vila')).vistas,45);
 db.exec('UPDATE sessoes_admin SET revogado_em = CURRENT_TIMESTAMP');
 assert.equal((await get('/admin/api/visitas')).status,401);
 console.log('OK: autenticação, menu, origem, privacidade, duplicidade, agrupamentos, períodos e limpeza');

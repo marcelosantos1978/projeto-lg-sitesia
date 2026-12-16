@@ -1,4 +1,5 @@
 // Extensão do Worker L&G. As funções de autenticação e resposta vêm do painel.
+const MINIMO_LOCAL = 5;
 const paginasSite = {
   '/': 'Início',
   '/sites-profissionais.html': 'Sites profissionais',
@@ -89,11 +90,17 @@ async function receberVisita(request, env) {
       cidades:local(cf.city)+' · '+estado, dispositivos:dispositivo,
       navegadores:navegador, origens:origensSite[fonte], horas:hora
     };
+    // Atribui cada chave diária somente ao primeiro local. A chave nunca acompanha o local.
+    const locais = ['paises','estados','cidades'];
+    const amostras = db.prepare(`INSERT INTO site_metricas (dia,grupo,nome,total)
+      SELECT ?,column1,column2,1 FROM (VALUES (?,?),(?,?),(?,?))
+      WHERE NOT EXISTS (SELECT 1 FROM site_chaves_diarias WHERE dia=? AND chave=?)` + incrementar)
+      .bind(dia,...locais.flatMap(g=>['amostra_'+g,campos[g]]),dia,token);
     const valores=Object.entries(campos);
     const adicionar = db.prepare('INSERT INTO site_metricas (dia,grupo,nome,total) VALUES '+
       valores.map(()=>'(?,?,?,1)').join(',')+incrementar)
       .bind(...valores.flatMap(([grupo,nome])=>[dia,grupo,nome]));
-    await db.batch([unico,lembrar,adicionar]);
+    await db.batch([unico,amostras,lembrar,adicionar]);
     return fim(204);
   } catch { return fim(503); }
 }
@@ -123,11 +130,21 @@ async function resumoVisitas(env,dias) {
     cidades:"cidade || ' · ' || regiao || ' · ' || pais",
     dispositivos:'dispositivo', navegadores:'navegador', origens:'origem'
   };
-  const consultas = Object.entries(grupos).map(([grupo,coluna]) => preparar(`
-    SELECT nome,SUM(n) AS vistas FROM (
-      SELECT nome,total AS n FROM site_metricas WHERE grupo='${grupo}' AND dia BETWEEN ? AND ?
-      UNION ALL SELECT ${coluna},vistas FROM site_visitas WHERE dia BETWEEN ? AND ?
-    ) GROUP BY nome ORDER BY vistas DESC,nome LIMIT 10`));
+  const consultas = Object.entries(grupos).map(([grupo,coluna]) => {
+    // Aplica o piso por dia em cada fonte antes de juntar e ordenar.
+    // Contagens antigas sem amostra verificável ficam de fora.
+    const localidade = ['paises','estados','cidades'].includes(grupo);
+    const filtro = localidade ? ` AND EXISTS (
+      SELECT 1 FROM site_metricas a WHERE a.dia=m.dia AND a.grupo='amostra_${grupo}'
+      AND a.nome=m.nome AND a.total >= ${MINIMO_LOCAL})` : '';
+    const legado = localidade ? ' GROUP BY dia,1 HAVING COUNT(DISTINCT visitante) >= '+MINIMO_LOCAL : '';
+    return preparar(`SELECT nome,SUM(n) AS vistas FROM (
+      SELECT m.nome,m.total AS n FROM site_metricas m
+      WHERE m.grupo='${grupo}' AND m.dia BETWEEN ? AND ?${filtro}
+      UNION ALL SELECT ${coluna},${localidade ? 'SUM(vistas)' : 'vistas'}
+      FROM site_visitas WHERE dia BETWEEN ? AND ?${legado}
+    ) GROUP BY nome ORDER BY vistas DESC,nome LIMIT 10`);
+  });
   const diario = preparar(`SELECT dia AS nome,SUM(v) AS visitantes,SUM(n) AS vistas FROM (
     SELECT dia, CASE WHEN nome='visitantes' THEN total ELSE 0 END AS v,
       CASE WHEN nome='vistas' THEN total ELSE 0 END AS n

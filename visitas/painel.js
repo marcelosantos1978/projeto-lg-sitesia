@@ -29,7 +29,7 @@ function paginaVisitas() {
         <div id="serie-acessos" tabindex="0" aria-label="Gráfico de acessos por dia"></div>
         <details><summary>Ver números por dia</summary><div id="linhas-dias"></div></details>
       </section>
-      <p>Estimativa diária por rede, dispositivo e navegador. Redes compartilhadas podem reduzir a estimativa e trocas de rede podem aumentá-la. A média inclui dias sem registros. Na data da mudança, visitas dos dois métodos podem se sobrepor. As tabelas mostram visualizações por grupo, até 10 itens, exceto horários. Localização aproximada.</p>
+      <p>Estimativa diária por rede, dispositivo e navegador. Redes compartilhadas podem reduzir a estimativa e trocas de rede podem aumentá-la. A média inclui dias sem registros. Na data da mudança, visitas dos dois métodos podem se sobrepor. As tabelas mostram visualizações por grupo, até 10 itens, exceto horários. Localização aproximada. Países, estados e cidades só incluem dias com pelo menos ${MINIMO_LOCAL} visitantes estimados por localidade. Os totais regionais podem ser menores que o total de visualizações.</p>
       <div id="grupos-visitas"></div>
     </div>
   </main></div><script>(${VISITAS_JS})();</script></body></html>`;
