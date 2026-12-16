@@ -28,7 +28,7 @@ Na revisão de 16/12/2026, `about.css`, `advantages.css` e `animations.css` esta
 
 ## Publicação e SEO
 
-Consulte o [README](../README.md) para a prévia e a origem prevista no Pages. `CNAME` indica `legtecnologia.com`. `robots.txt` aponta para `sitemap.xml`. Em 16/12/2026 havia cinco páginas públicas com URL canônica e quatro entradas no sitemap. A decisão sobre atendimento permanece em [P04](PENDENCIAS.md).
+Consulte o [README](../README.md) para a prévia e a origem prevista no Pages. `CNAME` indica `legtecnologia.com`. `robots.txt` aponta para `sitemap.xml`. Em 16/12/2026 o sitemap publicado tinha quatro entradas. A revisão local inclui as cinco URLs canônicas. Acompanhe a publicação em [P04](PENDENCIAS.md).
 
 ## Roteiro de validação local
 
@@ -36,4 +36,11 @@ Consulte o [README](../README.md) para a prévia e a origem prevista no Pages. `
 - Compare larguras de 375 e 1440 pixels. Observe rolagem horizontal, menus, imagens e rodapé.
 - Acesse atendimento a partir de um serviço e de um plano. Verifique a seleção inicial e os campos obrigatórios sem enviar dados.
 - Navegue pela galeria com teclado e mouse. Inspecione os destinos EXE e ZIP antes de acionar qualquer solicitação externa.
-- Registre navegador, largura, página, resultado esperado e observado. Separe testes locais de verificações em produção. Este roteiro ainda aguarda execução.
+- Registre navegador, largura, página, resultado esperado e observado. Separe testes locais de verificações em produção.
+
+## Validação de 16/12/2026
+
+- Chrome 159 em servidor local. As cinco páginas foram medidas em 320, 375, 414, 768, 820, 1024, 1200, 1201, 1280 e 1440 px. Sem transbordamento horizontal ou colisão entre controles do cabeçalho. As capturas da primeira tela em 375 e 1440 px mostraram Poppins e Font Awesome carregados.
+- Até 1200 px, o WhatsApp fica junto ao menu para deixar os botões do conteúdo livres. Acima disso, continua flutuante. Confira esse limite em responsive.css e script.js ao ajustar o cabeçalho.
+- Foram verificados 24 destinos internos, nove combinações de serviços e planos, filtros de equipamentos, validação de e-mail e navegação na galeria por teclado e botões. Sem erros de JavaScript ou recursos locais ausentes nos testes.
+- HTTP e o domínio com www terminaram em https://legtecnologia.com/ com resposta 200. As transferências de arquivos, o painel do Worker, o envio ao Formspree e a consulta real de CEP ficaram fora do teste.

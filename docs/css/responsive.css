@@ -807,22 +807,6 @@
         border-radius: 18px;
     }
 
-    /* ==========================================
-   WHATSAPP FLUTUANTE - CELULAR
-========================================== */
-
-    @media (max-width: 768px) {
-
-        .whatsapp-float {
-            right: 16px;
-            bottom: 16px;
-            width: 52px;
-            height: 52px;
-            font-size: 27px;
-        }
-
-    }
-
 }
 
 /* ==========================================
@@ -856,12 +840,34 @@
 
     header .container {
         position: relative;
+        gap: 12px;
+    }
+
+    header .logo {
+        min-width: 0;
+    }
+
+    header .logo img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Evita que o atalho de contato cubra os outros botões. */
+    header .whatsapp-float {
+        position: static;
+        flex: none;
+        margin-left: auto;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        box-shadow: none;
+        z-index: auto;
     }
 
     header .menu-toggle {
         display: flex;
         flex-shrink: 0;
-        margin-left: auto;
+        margin-left: 0;
     }
 
     header .header-contact-btn {

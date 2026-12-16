@@ -19,4 +19,4 @@ Seleção de marcos do Git. Use `git show --stat HASH` para conferir os arquivos
 
 Em 16/12/2026, após a migração da unidade E para D, a equipe confirmou a localização do repositório e abriu o projeto no VS Code. O diagnóstico encontrou uma referência antiga no histórico do editor. A mudança de unidade é um evento do ambiente local, sem commit de migração do código.
 
-A Etapa 3 organiza a documentação fora de `docs/`. Consulte [Continuidade](CONTINUIDADE.md) para o estado de trabalho mais recente.
+O commit 8e35484 da Etapa 3 organiza a documentação fora de `docs/`. Consulte [Continuidade](CONTINUIDADE.md) para o estado de trabalho mais recente.
