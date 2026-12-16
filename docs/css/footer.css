@@ -277,3 +277,41 @@
     }
 
 }
+/* Preferências de estatísticas */
+.leg-preferencias {
+    display: block;
+    margin: 0 auto;
+    border: 0;
+    padding: 12px;
+    background: transparent;
+    color: #d1e6fa;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.leg-aviso {
+    position: fixed;
+    inset: auto auto 14px 14px;
+    z-index: 10000;
+    width: min(410px, calc(100% - 28px));
+    max-height: 75vh;
+    overflow: auto;
+    padding: 18px;
+    border: 1px solid #d5e1ee;
+    border-radius: 14px;
+    background: white;
+    color: #102f50;
+    box-shadow: 0 6px 32px #102f5026;
+    font: 14px/1.5 Poppins, sans-serif;
+}
+.leg-aviso p { margin: 8px 0 14px; font-size: 13px; color: #304961; }
+.leg-aviso div { display: flex; gap: 10px; }
+.leg-aviso button {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid #1b609c;
+    background: #edf5fc;
+    border-radius: 8px;
+    color: #104577;
+    cursor: pointer;
+    font: inherit;
+}
