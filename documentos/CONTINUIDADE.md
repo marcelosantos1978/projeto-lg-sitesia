@@ -1,6 +1,6 @@
 # Atualização de 16/12/2026 — Estatísticas
 
-Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. Para receber eventos do novo cliente, o Worker exige VISITAS_AUTOMATICAS em 1. Conferir a primeira contagem automática e a execução da limpeza diária após a ativação. Consulte [Acessos](ACESSOS.md). A publicação anterior 9d3b5d9 manteve a medição pausada.
+Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. O site foi publicado pelo commit 2b815b7. A captura do Cloudflare confirma VISITAS_AUTOMATICAS = 1 em produção. O teste confirmou 4 novas visualizações, totalizando 5 no dia e 2 visitantes estimados. Na retomada, verificar a execução da limpeza diária e a exibição geográfica quando houver amostra suficiente. Consulte [Acessos](ACESSOS.md). A publicação anterior 9d3b5d9 manteve a medição pausada.
 
 ## Registro anterior
 

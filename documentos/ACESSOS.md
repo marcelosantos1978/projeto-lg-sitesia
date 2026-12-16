@@ -2,9 +2,20 @@
 
 ## Estado da implantação
 
-Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. Para receber eventos do novo cliente, o Worker exige VISITAS_AUTOMATICAS em 1. Conferir a primeira contagem automática e a execução da limpeza diária após a ativação.
+Em 16/12/2026, a L&G confirmou a avaliação da base legal e autorizou a publicação da medição automática. O painel em produção exibe a API v1.9.1. O site foi publicado pelo commit 2b815b7. A captura do Cloudflare confirma VISITAS_AUTOMATICAS = 1 em produção.
 
 As cinco páginas comerciais enviam uma solicitação por carregamento visível permitido. A página de privacidade permite desativar ou reativar a medição e não registra visitas. O bloqueio no Worker impede o registro, mas o cliente precisa ser pausado para interromper a transmissão. Manter os backups privados fora do Git.
+
+## Teste em produção de 16/12/2026
+
+As capturas do painel mostram que o total do dia passou de 1 para 5 visualizações e de 1 para 2 visitantes estimados. A tabela de horários, disponível desde a atualização, registrou 4 visualizações às 14h de Campo Grande. O aumento confirma o funcionamento da coleta automática. Os dois métodos podem contar a mesma pessoa no dia da transição.
+
+Com o filtro Hoje, o painel exibiu 2,5 visualizações por visitante estimado. Das 5 visualizações, 4 foram na página inicial e 1 em Downloads. O painel classificou 4 como diretas ou desconhecidas e 1 como interna. Todas apareceram em Chrome e Computador / outro.
+
+### Verificações pendentes
+
+- Conferir a exibição de país, estado e cidade quando cada grupo atingir 5 visitantes estimados no mesmo dia e na mesma fonte. As tabelas vazias são compatíveis com a amostra atual e não confirmam o registro geográfico.
+- Verificar nos logs do Worker a execução do gatilho das 04h15 UTC (00h15 em Campo Grande). Conferir no D1, apenas por contagens agregadas, se após a limpeza restam chaves de dias anteriores ou métricas e visitas legadas fora da janela de 30 dias.
 
 ## Proteção de localidades
 
