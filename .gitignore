@@ -1,0 +1,5 @@
+# Backups locais do Cloudflare
+backup-cloudflare/
+
+# Protótipo administrativo local
+docs/admin-downloads/
