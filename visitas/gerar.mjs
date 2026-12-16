@@ -12,7 +12,7 @@ function trocar(antes,depois) {
 }
 trocar('</nav><div class="sidebar-version">','<a href="/admin/acessos"><span class="menu-symbol">▤</span> Acessos ao site</a></nav><div class="sidebar-version">');
 trocar('</style></head><body><header class="system-header">','@media(max-width:700px){.sidebar .menu{flex-wrap:wrap;gap:2px}.sidebar .menu a{padding:9px 7px;white-space:nowrap}}</style></head><body><header class="system-header">');
-trocar('API v1.7.1','API v1.8.0');
+trocar('API v1.7.1','API v1.9.0');
 // O DOM pertence ao navegador. Embale o script como texto antes de enviar ao Worker.
 const cliente = JSON.stringify(ler('visitas/navegador.js').trimEnd());
 trocar('export default {','const VISITAS_JS = '+cliente+';\n'+ler('visitas/api.js')+'\n'+ler('visitas/painel.js')+`
@@ -24,7 +24,7 @@ trocar("if (request.method === 'GET' && caminho === '/admin') {",`if (request.me
         return await painelVisitas(request,env,url);
       }
       if (request.method === 'GET' && caminho === '/admin') {`);
-worker = worker.replace(/^\/\* L&G Tecnologia .*?\*\//,'/* L&G Tecnologia - API v1.8.0 - Downloads e acessos */');
-const destino = 'backup-cloudflare/leg-downloads-api-v1.8.0.mjs';
+worker = worker.replace(/^\/\* L&G Tecnologia .*?\*\//,'/* L&G Tecnologia - API v1.9.0 - Downloads e acessos */');
+const destino = 'backup-cloudflare/leg-downloads-api-v1.9.0.mjs';
 writeFileSync(destino,worker);
 console.log(destino);

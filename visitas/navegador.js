@@ -8,28 +8,29 @@ function iniciarVisitas() {
     return no;
   };
   const grupos = {paginas:'Páginas',origens:'Origem das visualizações',cidades:'Cidades',estados:'Estados e regiões',
-    paises:'Países',dispositivos:'Dispositivos',navegadores:'Navegadores'};
+    paises:'Países',dispositivos:'Dispositivos',navegadores:'Navegadores',horas:'Hora do dia (desde a atualização)'};
   function ranking(titulo,linhas) {
     const painel = document.createElement('section');
     painel.append(texto('h2',titulo));
     if (!linhas.length) { painel.append(texto('p','Sem registros no período.')); return painel; }
     const tabela = document.createElement('table');
     const cab = tabela.createTHead().insertRow();
-    for (const nome of ['Grupo','Visitantes','Vistas']) cab.append(texto('th',nome));
+    const diaria = linhas[0].visitantes !== undefined;
+    for (const nome of (diaria ? ['Dia','Estimativa','Vistas'] : ['Grupo','Vistas'])) cab.append(texto('th',nome));
     const corpo = tabela.createTBody();
     for (const l of linhas) {
       const tr = corpo.insertRow();
       tr.insertCell().textContent = l.nome;
-      tr.insertCell().textContent = fmt(l.visitantes);
+      if (diaria) tr.insertCell().textContent = fmt(l.visitantes);
       tr.insertCell().textContent = fmt(l.vistas);
     }
     painel.append(tabela);
     return painel;
   }
   function exibir(d) {
-    el('total-pessoas').textContent = fmt(d.visitantes);
+    el('total-pessoas').textContent = (d.somaDiaria/d.diario.length).toLocaleString('pt-BR',{maximumFractionDigits:1});
     el('total-vistas').textContent = fmt(d.vistas);
-    el('media-vistas').textContent = d.visitantes ? (d.vistas/d.visitantes).toLocaleString('pt-BR',{maximumFractionDigits:1}) : '—';
+    el('media-vistas').textContent = d.somaDiaria ? (d.vistas/d.somaDiaria).toLocaleString('pt-BR',{maximumFractionDigits:1}) : '—';
     el('hoje-visitas').textContent = fmt(d.diario.at(-1).visitantes);
     const barras = el('serie-acessos');
     barras.replaceChildren();

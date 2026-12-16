@@ -12,24 +12,24 @@ function paginaVisitas() {
     .replace('</style>', estilosVisitas+'</style>');
   return topo + `<main class="main" id="acessos">
     <header class="topbar"><div class="eyebrow">L&amp;G TECNOLOGIA / AUDIÊNCIA</div>
-      <h1>Acessos ao site</h1><p>Visualizações e visitantes que aceitaram as estatísticas.</p></header>
+      <h1>Acessos ao site</h1><p>Visualizações e estimativas diárias de visitantes.</p></header>
     <div class="periodo"><label for="dias-visitas">Período</label>
       <select id="dias-visitas"><option value="1">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>
       <button id="atualizar-visitas">Atualizar</button></div>
     <p id="estado-visitas" role="status"></p>
     <div id="resultado-visitas" hidden>
       <div class="numeros">
-        <section>Visitantes únicos<strong id="total-pessoas"></strong></section>
+        <section>Média diária de visitantes<strong id="total-pessoas"></strong></section>
         <section>Visualizações<strong id="total-vistas"></strong></section>
-        <section>Vistas por visitante<strong id="media-vistas"></strong></section>
-        <section>Visitantes hoje<strong id="hoje-visitas"></strong></section>
+        <section>Vistas por visitante/dia<strong id="media-vistas"></strong></section>
+        <section>Estimativa de hoje<strong id="hoje-visitas"></strong></section>
       </div>
       <section><h2>Evolução diária</h2>
         <div class="legenda"><span>Visitantes</span><span>Visualizações</span></div>
         <div id="serie-acessos" tabindex="0" aria-label="Gráfico de acessos por dia"></div>
         <details><summary>Ver números por dia</summary><div id="linhas-dias"></div></details>
       </section>
-      <p>Cada navegador é contado uma vez no período, enquanto mantiver o identificador. Uma pessoa pode usar vários dispositivos ou aparecer em mais de um grupo. A localização é aproximada e pode refletir a rede ou VPN. Até 10 itens por grupo.</p>
+      <p>Estimativa diária por rede, dispositivo e navegador. Redes compartilhadas podem reduzir a estimativa e trocas de rede podem aumentá-la. A média inclui dias sem registros. Na data da mudança, visitas dos dois métodos podem se sobrepor. As tabelas mostram visualizações por grupo, até 10 itens, exceto horários. Localização aproximada.</p>
       <div id="grupos-visitas"></div>
     </div>
   </main></div><script>(${VISITAS_JS})();</script></body></html>`;

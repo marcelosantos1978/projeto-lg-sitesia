@@ -12,3 +12,15 @@ CREATE TABLE IF NOT EXISTS site_visitas (
   vistas INTEGER NOT NULL DEFAULT 1,
   PRIMARY KEY (dia, visitante, pagina, origem)
 ) WITHOUT ROWID;
+
+-- v1.9.0: contadores separados por dimensão, sem histórico de navegação.
+CREATE TABLE IF NOT EXISTS site_metricas (
+  dia TEXT NOT NULL, grupo TEXT NOT NULL, nome TEXT NOT NULL,
+  total INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(dia, grupo, nome)
+) WITHOUT ROWID;
+
+CREATE TABLE IF NOT EXISTS site_chaves_diarias (
+  dia TEXT NOT NULL, chave TEXT NOT NULL,
+  PRIMARY KEY(dia, chave)
+) WITHOUT ROWID;
