@@ -188,6 +188,17 @@
     </style>
 
     <style>
+        /* Mantém a área de exibição na proporção da tela inicial do SysCheck. */
+        .syscheck-lightbox-content {
+            grid-template-rows: minmax(0, 1fr);
+        }
+
+        #syscheck-lightbox-image {
+            width: 100%;
+            aspect-ratio: 1704 / 923;
+            min-height: 0;
+        }
+
         .syscheck-download-btn:disabled { cursor:not-allowed; opacity:.7; transform:none; font-family:inherit }
     </style>
 </head>
@@ -349,6 +360,36 @@
             </div>
         </section>
 
+        <div class="syscheck-lightbox" id="syscheck-lightbox" role="dialog" aria-modal="true"
+            aria-label="Visualizador de telas do L&amp;GDesk Remote" aria-hidden="true" tabindex="-1">
+            <div class="syscheck-lightbox-header">
+                <span id="syscheck-lightbox-title"></span>
+
+                <button type="button" class="syscheck-lightbox-close" id="syscheck-lightbox-close"
+                    aria-label="Fechar imagem">
+                    &times;
+                </button>
+            </div>
+
+            <div class="syscheck-lightbox-content">
+
+                <button type="button" class="syscheck-lightbox-arrow" id="syscheck-lightbox-prev"
+                    aria-label="Imagem anterior">
+                    &#10094;
+                </button>
+
+                <img id="syscheck-lightbox-image" alt="">
+
+                <button type="button" class="syscheck-lightbox-arrow" id="syscheck-lightbox-next"
+                    aria-label="Próxima imagem">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="syscheck-lightbox-counter" id="syscheck-lightbox-counter" aria-live="polite"></div>
+        </div>
+
         <section class="syscheck-download" id="baixar">
             <div class="downloads-container">
                 <span class="syscheck-label">SUPORTE REMOTO PARA WINDOWS X64</span>
@@ -491,6 +532,7 @@
      JAVASCRIPT
 ========================================== -->
 
+    <script src="../js/syscheck-gallery.js" defer></script>
     <script src="../js/script.js"></script>
     <script src="../js/visitas.js?v=191"></script>
 
